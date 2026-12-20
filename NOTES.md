@@ -10,11 +10,13 @@
 
 - **allow:** `npm test`, `npm run lint`, `node --test`. They're safe and read-only, and they run constantly, so a prompt every time adds nothing.
 - **ask:** `git push`. It's outward-facing, so I want to confirm each one.
-- **deny:** reading or editing `.env`, reading the other files that can hold real secrets (`.env.local`, `.env.*.local`, `.env.production`), force-push (`--force` / `-f`), and `git reset --hard`. I listed the secret files one by one instead of using `.env.*`, so `.env.example` (sample config, no secrets) stays readable.
+- **deny:** reading, editing or overwriting `.env`; reading the other files that can hold real secrets (`.env.local`, `.env.*.local`, `.env.production`); force-push (`--force`, `--force-with-lease`, `-f`), whether the flag comes right after `git push` or after the remote and branch (`git push origin main --force`); and `git reset --hard`. I listed the secret files one by one instead of using `.env.*`, so `.env.example` (sample config, no secrets) stays readable.
 
 Without the `.env` deny rule, Claude could read real secrets (e.g. a `DATABASE_URL` with a password) into the conversation, where they could end up in output, logs, or a commit. Without the force-push and hard-reset rules, a single mistaken command could overwrite remote history or wipe uncommitted work, and neither is easy to undo.
 
 ## Verification
+
+Claude Code is installed and signed in (`claude --version` → 2.1.353). Every command in `CLAUDE.md` was run against the real project: `npm test` (4/4 pass), a single file, `--test-name-pattern`, and `npm run lint` (clean).
 
 Confirmed in a fresh `claude` session started in the project folder:
 
