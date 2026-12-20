@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Small Express REST API (users + health check) used as the starter project for the Claude Code course. The course tasks are about configuring Claude (`CLAUDE.md`, `.claude/settings.json`, `NOTES.md`), not changing the app code, unless explicitly asked.
+Small Express REST API (users + health check) used as the starter project for the Claude Code course.
 
 ## Commands
 

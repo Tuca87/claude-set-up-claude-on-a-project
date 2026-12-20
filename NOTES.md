@@ -10,14 +10,13 @@
 
 - **allow:** `npm test`, `npm run lint`, `node --test`. They're safe and read-only, and they run constantly, so a prompt every time adds nothing.
 - **ask:** `git push`. It's outward-facing, so I want to confirm each one.
-- **deny:** reading or editing `.env`, force-push (`--force` / `-f`), and `git reset --hard`.
+- **deny:** reading or editing `.env`, reading the other files that can hold real secrets (`.env.local`, `.env.*.local`, `.env.production`), force-push (`--force` / `-f`), and `git reset --hard`. I listed the secret files one by one instead of using `.env.*`, so `.env.example` (sample config, no secrets) stays readable.
 
 Without the `.env` deny rule, Claude could read real secrets (e.g. a `DATABASE_URL` with a password) into the conversation, where they could end up in output, logs, or a commit. Without the force-push and hard-reset rules, a single mistaken command could overwrite remote history or wipe uncommitted work, and neither is easy to undo.
 
 ## Verification
 
-Checklist:
+Confirmed in a fresh `claude` session started in the project folder:
 
-- In a fresh session, `/memory` shows `CLAUDE.md` loaded.
-- `/permissions` lists the allow / ask / deny rules above.
-- Asking "How do I run the tests here?" gets an answer taken from `CLAUDE.md`.
+- `/memory` opened the project's `./CLAUDE.md`. Before that, I deleted a stray `CLAUDE.md` in the parent folder, which described a different project and was also being loaded.
+- `/permissions` listed every rule from `.claude/settings.json`: allow (`npm test`, `npm run lint`, `node --test`), ask (`git push`), and deny (the `.env` reads and edits, force-push, `git reset --hard`).

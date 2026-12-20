@@ -10,7 +10,9 @@
     ],
     "deny": [
       "Read(./.env)",
-      "Read(./.env.*)",
+      "Read(./.env.local)",
+      "Read(./.env.*.local)",
+      "Read(./.env.production)",
       "Edit(./.env)",
       "Bash(git push --force:*)",
       "Bash(git push -f:*)",
